@@ -44,7 +44,7 @@ const jsonLd = {
       name: "RF Factscope",
       url: "https://rffactscope.com/",
       inLanguage: "ur-PK",
-      slogan: "Tareekh, haqaiq aur duniya bhar ke waqiat, asaan Urdu mein.",
+      slogan: "تاریخ، حقائق اور دنیا بھر کے واقعات، آسان اردو میں",
       sameAs: ["https://www.facebook.com/Raufkipari", "https://rehan844.github.io/lkfactscope/"],
     },
   ],

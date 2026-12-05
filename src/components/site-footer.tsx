@@ -11,8 +11,8 @@ export default function SiteFooter() {
           <p className="font-nastaliq text-2xl font-bold text-white uppercase">RF Factscope</p>
           <p className="mt-3 font-naskh text-sm leading-7 text-neutral-400">
             RF Factscope ایک اردو نیوز ویب سائٹ ہے جو پاکستان اور دنیا بھر کی تازہ ترین خبریں، تاریخ اور
-            حقائق آسان اردو میں پیش کرتی ہے۔ ہمارا مقصد یہ ہے کہ قارئ اپنی زبان میں تاریخ اور حقائق سے
-            براہ راست آگے بڑھے۔
+            حقائق آسان اردو میں پیش کرتی ہے۔ ہمارا مقصد یہ ہے کہ قارئ اپنی زبان میں تاریخ اور حقائق
+            سے براہ راست آگے بڑھے۔
           </p>
         </div>
 
@@ -26,7 +26,7 @@ export default function SiteFooter() {
                 rel="noopener noreferrer"
                 className="text-neutral-300 underline-offset-4 hover:text-white hover:underline"
               >
-                Facebook: Raufkipari
+                فیس بک: راؤف کپاری
               </a>
             </li>
             <li>
@@ -36,7 +36,7 @@ export default function SiteFooter() {
                 rel="noopener noreferrer"
                 className="text-neutral-300 underline-offset-4 hover:text-white hover:underline"
               >
-                ہماری بہن سائٹ: LK Factscope
+                ہماری بہن سائٹ: ایل کے فیکٹ اسکوپ
               </a>
             </li>
             <li>

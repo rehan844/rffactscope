@@ -30,7 +30,7 @@ export default function SiteHeader() {
           </Link>
           <div className="hidden min-w-0 flex-1 items-center justify-center lg:flex">
             <p className="font-naskh truncate text-sm text-white/90">
-              Tareekh, haqaiq aur duniya bhar ke waqiat, asaan Urdu mein.
+              تاریخ، حقائق اور دنیا بھر کے واقعات، آسان اردو میں
             </p>
           </div>
           <div className="mr-auto flex items-center gap-2 lg:mr-0">
@@ -49,7 +49,7 @@ export default function SiteHeader() {
               rel="noopener noreferrer"
               className="rounded-none bg-white px-3 py-2 font-naskh text-sm font-semibold text-[#B80000] transition-colors hover:bg-neutral-100"
             >
-              Facebook
+              فیس بک پر فالو کریں
             </a>
             <button
               type="button"
