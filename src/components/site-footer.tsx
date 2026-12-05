@@ -11,8 +11,8 @@ export default function SiteFooter() {
           <p className="font-nastaliq text-2xl font-bold text-white uppercase">RF Factscope</p>
           <p className="mt-3 font-naskh text-sm leading-7 text-neutral-400">
             RF Factscope ایک اردو نیوز ویب سائٹ ہے جو پاکستان اور دنیا بھر کی تازہ ترین خبریں، تاریخ اور
-            حقائق آسان اردو میں پیش کرتی ہے۔ ہمارا مقصد یہ ہے کہ قارئ اپنی زبان میں تاریخ اور حقائق
-            سے براہ راست آگے بڑھے۔
+            حقائق آسان اردو میں پیش کرتی ہے۔ ہمارا مقصد یہ ہے کہ قاری اپنی زبان میں تاریخ اور حقائق
+            سے آگاہ رہے۔
           </p>
         </div>
 
