@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rehan844.github.io/rffactscope/sitemap.xml
