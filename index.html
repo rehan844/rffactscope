@@ -244,6 +244,7 @@ Facebook Page فالو کریں
 <a href="#archive" data-nav-filter="duniya">دنیا</a>
 <a href="#archive" data-nav-filter="pakistan">پاکستان</a>
 <a href="#about">ہمارے بارے میں</a>
+<button id="langToggle" type="button" style="margin-inline-start:auto;background:var(--red);color:#fff;border:0;font-weight:700;font-size:15px;padding:8px 16px;border-radius:999px;cursor:pointer;font-family:inherit">🌐 English</button>
 </div>
 </nav>
 
@@ -712,6 +713,35 @@ Facebook Page فالو کریں
   }
   document.addEventListener('DOMContentLoaded', show);
   window.addEventListener('hashchange', show);
+})();
+</script>
+
+<div id="google_translate_element" style="display:none"></div>
+<style>.goog-te-banner-frame{display:none!important}body{top:0!important}.goog-tooltip{display:none!important}.goog-text-highlight{background:none!important;box-shadow:none!important}</style>
+<script>
+(function(){
+  var isEn = document.cookie.indexOf('googtrans=/ur/en') > -1;
+  var btn = document.getElementById('langToggle');
+  if(isEn){
+    document.documentElement.setAttribute('dir','ltr');
+    document.documentElement.setAttribute('lang','en');
+    if(btn) btn.textContent = '🌐 اردو';
+  }
+  if(btn) btn.addEventListener('click', function(){
+    if(isEn){
+      document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;';
+      document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=.github.io;';
+    } else {
+      document.cookie = 'googtrans=/ur/en; path=/;';
+    }
+    location.reload();
+  });
+  window.googleTranslateElementInit = function(){
+    new google.translate.TranslateElement({pageLanguage:'ur', includedLanguages:'en,ur', autoDisplay:false}, 'google_translate_element');
+  };
+  var sc = document.createElement('script');
+  sc.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
+  document.body.appendChild(sc);
 })();
 </script>
 </body>
