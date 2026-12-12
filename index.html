@@ -755,7 +755,7 @@ Facebook Page فالو کریں
 })();
 </script>
 
-<div id="google_translate_element" style="display:none"></div>
+<div id="google_translate_element" style="position:absolute;left:-9999px;top:-9999px;width:1px;height:1px;overflow:hidden"></div>
 <style>.goog-te-banner-frame{display:none!important}body{top:0!important}.goog-tooltip{display:none!important}.goog-text-highlight{background:none!important;box-shadow:none!important}</style>
 <script>
 (function(){
@@ -772,6 +772,7 @@ Facebook Page فالو کریں
       document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=.github.io;';
     } else {
       document.cookie = 'googtrans=/ur/en; path=/;';
+      document.cookie = 'googtrans=/ur/en; path=/; domain=.github.io;';
     }
     location.reload();
   });
