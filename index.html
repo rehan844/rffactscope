@@ -1050,28 +1050,40 @@ Facebook Page فالو کریں
     document.documentElement.setAttribute('lang','en');
     if(btn) btn.textContent = '🌐 اردو';
   }
-  function setLang(lang, tries){
-    var sel = document.querySelector('select.goog-te-combo');
-    if(sel){
-      sel.value = lang;
-      sel.dispatchEvent(new Event('change', {bubbles:true}));
-      document.documentElement.setAttribute('dir', lang==='en' ? 'ltr' : 'rtl');
-      document.documentElement.setAttribute('lang', lang);
-      if(btn) btn.textContent = lang==='en' ? '🌐 اردو' : '🌐 English';
-      isEn = (lang==='en');
-      return;
-    }
-    if(tries > 0) setTimeout(function(){ setLang(lang, tries-1); }, 500);
+  var origTexts = null;
+  function textNodes(){
+    var out=[]; var w=document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {acceptNode:function(n){
+      if(!n.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+      var p=n.parentElement; if(!p || p.closest('script,style,#google_translate_element')) return NodeFilter.FILTER_REJECT;
+      if(!/[؀-ۿ]/.test(n.nodeValue)) return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_ACCEPT;
+    }});
+    while(w.nextNode()) out.push(w.currentNode);
+    return out;
   }
-  if(btn) btn.addEventListener('click', function(){
-    var target = isEn ? 'ur' : 'en';
-    if(target==='en'){
-      document.cookie = 'googtrans=/ur/en; path=/;';
-    } else {
-      document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;';
+  async function translateAll(){
+    var nodes=textNodes().slice(0,120);
+    if(!origTexts) origTexts=nodes.map(function(n){return n.nodeValue;});
+    for(var i=0;i<nodes.length;i+=8){
+      var batch=nodes.slice(i,i+8);
+      await Promise.all(batch.map(async function(n){
+        try{
+          var r=await fetch('https://translate.googleapis.com/translate_a/single?client=gtx&sl=ur&tl=en&dt=t&q='+encodeURIComponent(n.nodeValue.trim()));
+          var j=await r.json();
+          n.nodeValue=j[0].map(function(x){return x[0];}).join('');
+        }catch(e){}
+      }));
     }
-    setLang(target, 20);
-  });
+  }
+  function setLang(lang){
+    document.documentElement.setAttribute('dir', lang==='en' ? 'ltr' : 'rtl');
+    document.documentElement.setAttribute('lang', lang);
+    if(btn) btn.textContent = lang==='en' ? '🌐 اردو' : '🌐 English';
+    isEn=(lang==='en');
+    if(lang==='en'){ translateAll(); }
+    else if(origTexts){ var nodes=textNodes(); nodes.forEach(function(n,i){ if(origTexts[i]) n.nodeValue=origTexts[i]; }); location.reload(); }
+  }
+  if(btn) btn.addEventListener('click', function(){ setLang(isEn ? 'ur' : 'en'); });
   window.googleTranslateElementInit = function(){
     new google.translate.TranslateElement({pageLanguage:'ur', includedLanguages:'en,ur', autoDisplay:false}, 'google_translate_element');
   };
