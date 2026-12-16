@@ -1050,15 +1050,27 @@ Facebook Page فالو کریں
     document.documentElement.setAttribute('lang','en');
     if(btn) btn.textContent = '🌐 اردو';
   }
-  if(btn) btn.addEventListener('click', function(){
-    if(isEn){
-      document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;';
-      document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=.github.io;';
-    } else {
-      document.cookie = 'googtrans=/ur/en; path=/;';
-      document.cookie = 'googtrans=/ur/en; path=/; domain=.github.io;';
+  function setLang(lang, tries){
+    var sel = document.querySelector('select.goog-te-combo');
+    if(sel){
+      sel.value = lang;
+      sel.dispatchEvent(new Event('change', {bubbles:true}));
+      document.documentElement.setAttribute('dir', lang==='en' ? 'ltr' : 'rtl');
+      document.documentElement.setAttribute('lang', lang);
+      if(btn) btn.textContent = lang==='en' ? '🌐 اردو' : '🌐 English';
+      isEn = (lang==='en');
+      return;
     }
-    location.reload();
+    if(tries > 0) setTimeout(function(){ setLang(lang, tries-1); }, 500);
+  }
+  if(btn) btn.addEventListener('click', function(){
+    var target = isEn ? 'ur' : 'en';
+    if(target==='en'){
+      document.cookie = 'googtrans=/ur/en; path=/;';
+    } else {
+      document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;';
+    }
+    setLang(target, 20);
   });
   window.googleTranslateElementInit = function(){
     new google.translate.TranslateElement({pageLanguage:'ur', includedLanguages:'en,ur', autoDisplay:false}, 'google_translate_element');
