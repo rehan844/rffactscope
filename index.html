@@ -1098,7 +1098,7 @@ Facebook Page فالو کریں
     document.documentElement.setAttribute('lang', lang);
     if(btn) btn.textContent = lang==='en' ? '🌐 اردو' : '🌐 English';
     isEn=(lang==='en');
-    if(lang==='en'){
+    if(lang==='en'){ location.href='https://rehan844-github-io.translate.goog/rffactscope/?_x_tr_sl=ur&_x_tr_tl=en&_x_tr_hl=en'+location.hash; return; } if(false){
       var dict={'ہوم':'Home','تاریخ':'History','حقائق':'Facts','دنیا':'World','پاکستان':'Pakistan','ہمارے بارے میں':'About Us','زمرے':'Categories','تازہ ترین خبریں':'Latest News','تمام خبریں — مکمل آرکائیو':'All News — Full Archive','تاریخ، حقائق اور دنیا بھر کے واقعات، آسان اردو میں':'History, facts and events from around the world, in simple Urdu','مزید پڑھیں':'Read More','تلاش کریں':'Search','تازہ خبریں':'Latest News','مکمل آرکائیو':'Full Archive'};
       textNodes().forEach(function(n){ var t=n.nodeValue.trim(); if(dict[t]) n.nodeValue=dict[t]; });
       translateAll();
