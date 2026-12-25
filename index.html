@@ -275,6 +275,89 @@ section{padding:26px 0}
 .lead-story h2{font-size:23px}
 }
 
+/* ===== Stacked mobile news pattern (25 Dec 2026, pattern only) ===== */
+/* masthead: logo centered clean */
+.mast-in{flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;padding-top:14px;padding-bottom:12px}
+.logo{justify-content:center}
+.mast-meta{margin:0;text-align:center}
+.mast-meta .tagline{display:block}
+.mast-fb{margin-top:4px;padding:7px 16px;font-size:14px}
+nav.main{position:sticky;top:0;z-index:60}
+/* top stories stacked: full-width 16/9 image, date line, large Nastaliq headline */
+.lead-story{display:flex;flex-direction:column}
+.lead-story .lead-img{order:1;margin:0 0 8px;border:0}
+.lead-story .lead-img img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.lead-story time{order:2;color:var(--muted);font-size:14px}
+.lead-story>a{order:3}
+.lead-story h2{font-family:"Noto Nastaliq Urdu","Noto Naskh Arabic",serif;font-size:clamp(23px,5.6vw,32px);line-height:2.05;font-weight:700}
+.lead-story p{order:4}
+.side-stories{gap:0}
+.story{padding:18px 0}
+.story-link{flex-direction:column;gap:8px}
+.story-img{width:100%}
+.story-img img{width:100%;height:auto;aspect-ratio:16/9;min-height:0;object-fit:cover}
+.story-txt{display:flex;flex-direction:column}
+.story-txt .cat-label{order:1;margin:0}
+.story-txt time{order:2;color:var(--muted);font-size:14px}
+.story-txt h3{order:3;font-family:"Noto Nastaliq Urdu","Noto Naskh Arabic",serif;font-size:clamp(20px,5vw,25px);line-height:2.05;font-weight:700}
+/* اہم خبریں cards: image, date, headline stacked */
+.card{display:flex;flex-direction:column}
+.card>a{display:contents}
+.card .card-img{order:1;margin:0 0 8px}
+.card .card-img img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.card time{order:2;color:var(--muted);font-size:14px}
+.card .cat-label{order:2;margin:0}
+.card h3{order:3;font-family:"Noto Nastaliq Urdu","Noto Naskh Arabic",serif;font-size:clamp(20px,5vw,24px);line-height:2.05;font-weight:700}
+.card p{order:4}
+.card .src{order:5}
+/* archive rows: thumbnail RIGHT (RTL start), headline beside it, date meta */
+.arow{flex-direction:row;align-items:flex-start}
+.athumb-link{order:1;flex:none}
+.arow-txt{order:2;flex:1;min-width:0;text-align:right}
+.arow img.athumb{width:118px;height:84px;min-height:84px;border-radius:4px}
+.ahead{font-family:"Noto Nastaliq Urdu","Noto Naskh Arabic",serif;font-size:17px;line-height:1.95}
+.ameta{margin-top:2px}
+/* article view */
+.article-head{font-family:"Noto Nastaliq Urdu","Noto Naskh Arabic",serif;font-size:clamp(26px,6.4vw,36px);line-height:2.05;font-weight:700}
+.article-photo{margin:12px 0 10px}
+.article-photo img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:4px}
+.article-share{display:flex;gap:6px;flex-wrap:nowrap;border:0;padding:0;margin:10px 0 16px}
+.article-share a{flex:1;text-align:center;color:#fff;border:0;padding:10px 4px;font-size:14.5px;font-weight:700;text-decoration:none;font-family:Arial,Helvetica,sans-serif;direction:ltr}
+.article-share a:hover{color:#fff;opacity:.88}
+.article-share .sh-wa{background:#25d366}
+.article-share .sh-fb{background:#1877f2}
+.article-share .sh-x{background:#000}
+.article-share .sh-in{background:#0a66c2}
+.article-text p{font-family:"Noto Nastaliq Urdu","Noto Naskh Arabic",serif;font-size:20.5px;line-height:2.1;text-align:justify;margin:0 0 18px}
+/* related: big-image stacked, date then headline */
+.related .mini-grid{grid-template-columns:1fr;gap:22px;max-width:680px}
+.related .mini{display:flex;flex-direction:column}
+.related .mini>a{display:contents}
+.related .mini-img{order:1;margin:0 0 8px}
+.related .mini-img img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.related .mini time{order:2;color:var(--muted);font-size:14px}
+.related .mini h3{order:3;font-family:"Noto Nastaliq Urdu","Noto Naskh Arabic",serif;font-size:clamp(20px,5vw,24px);line-height:2.05;font-weight:700}
+@media (min-width:961px){
+.ts-grid{grid-template-columns:1fr 1fr}
+.cards{grid-template-columns:repeat(3,1fr)}
+.card--top{grid-column:span 1}
+}
+@media (max-width:960px){
+.ts-grid{grid-template-columns:1fr}
+.cards{grid-template-columns:1fr}
+.wrap{padding:0 14px}
+.topstories{padding-top:14px}
+}
+@media (max-width:600px){
+.arow{gap:12px;padding:13px 0}
+.arow img.athumb{width:104px;height:76px;min-height:76px}
+.ahead{font-size:16.5px}
+.article-text p{font-size:20px;line-height:2.1}
+.article-share a{font-size:13.5px;padding:10px 2px}
+.mast-meta .tagline{font-size:13px}
+.logo .word{font-size:23px}
+}
+
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"NewsMediaOrganization","name":"RF Factscope","alternateName":"RF FACTSCOPE","url":"https://rehan844.github.io/rffactscope/","logo":"https://rehan844.github.io/rffactscope/logo.png","description":"RF Factscope — تاریخ، حقائق اور دنیا بھر کے واقعات، آسان اردو میں۔","sameAs":["https://www.facebook.com/Raufkipari","https://rehan844.github.io/lkfactscope/"]}
@@ -384,9 +467,9 @@ Facebook Page فالو کریں
 <p>دن کی منتخب اہم خبریں — ہر کارڈ پر کلک کریں اور مکمل خبر اسی ویب سائٹ پر پڑھیں۔</p>
 </div>
 <div class="cards">
-<article class="card"><a href="#p-1469602138650349"><span class="card-img"><img data-photo="p-1469602138650349" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""></span><span class="cat-label">دنیا</span><h3>یمن کے شہر تعز پر حوثیوں کا گھیرا مزید سخت، پہاڑی چوٹی پر قبضے کے بعد سو سے زائد جنگجو ہلاک</h3></a><p>حوثیوں نے تعز پر نظر رکھنے والی سب سے اونچی چوٹی جبل العروس پر قبضہ کر لیا ہے، لڑائی میں سو سے زائد جنگجو ہلاک اور محاصرے میں پھنسے دس لاکھ شہری خوراک اور پانی کی شدید کمی کا سامنا کر رہے ہیں۔</p><div class="src">Source: <b>AFP, Al Jazeera</b></div><time>25 دسمبر 2026</time></article>
-<article class="card"><a href="#p-122154105783481340"><span class="card-img"><img data-photo="p-122154105783481340" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""></span><span class="cat-label">تاریخ</span><h3>قائداعظم محمد علی جناح: وکیل سے بانیِ پاکستان تک، 25 دسمبر کی مناسبت سے خصوصی دستاویزی فلم</h3></a><p>25 دسمبر 1876 کو کراچی میں پیدا ہونے والے محمد علی جناح لندن کے لنکنز اِن سے بیرسٹر بنے، بمبئی ہائی کورٹ کے نامور وکیل ہوئے، پھر مسلم لیگ کی قیادت سنبھال کر 23 مارچ 1940 کی قراردادِ لاہور سے 14 اگست 1947 کو پاکستان کے قیام تک کا سفر طے کیا؛ ایل کے فیکٹ اسکوپ کی خصوصی دستاویزی فلم اسی سفر کی کہانی ہے۔</p><div class="src">Source: <b>LK FACTSCOPE YouTube</b></div><time>25 دسمبر 2026</time></article>
-<article class="card"><a href="#p-122154090849481340"><span class="card-img"><img data-photo="p-122154090849481340" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""></span><span class="cat-label">دنیا</span><h3>نیوٹران ستارہ: شہر جتنا چھوٹا، مگر وزن سورج سے بھی زیادہ</h3></a><p>جب کوئی بہت بڑا ستارہ اپنی زندگی کے آخر میں پھٹتا ہے تو اس کا مرکز سکڑ کر نیوٹران ستارہ بن جاتا ہے، صرف لگ بھگ بیس کلومیٹر چوڑا، مگر اس کے مادے کا ایک چمچ اربوں ٹن وزنی ہو سکتا ہے۔</p><div class="src">Source: <b>LK FACTSCOPE YouTube</b></div><time>25 دسمبر 2026</time></article>
+<article class="card card--top"><a href="#p-1469602138650349"><span class="card-img"><img data-photo="p-1469602138650349" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""></span><span class="cat-label">دنیا</span><h3>یمن کے شہر تعز پر حوثیوں کا گھیرا مزید سخت، پہاڑی چوٹی پر قبضے کے بعد سو سے زائد جنگجو ہلاک</h3></a><p>حوثیوں نے تعز پر نظر رکھنے والی سب سے اونچی چوٹی جبل العروس پر قبضہ کر لیا ہے، لڑائی میں سو سے زائد جنگجو ہلاک اور محاصرے میں پھنسے دس لاکھ شہری خوراک اور پانی کی شدید کمی کا سامنا کر رہے ہیں۔</p><div class="src">Source: <b>AFP, Al Jazeera</b></div><time>25 دسمبر 2026</time></article>
+<article class="card card--top"><a href="#p-122154105783481340"><span class="card-img"><img data-photo="p-122154105783481340" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""></span><span class="cat-label">تاریخ</span><h3>قائداعظم محمد علی جناح: وکیل سے بانیِ پاکستان تک، 25 دسمبر کی مناسبت سے خصوصی دستاویزی فلم</h3></a><p>25 دسمبر 1876 کو کراچی میں پیدا ہونے والے محمد علی جناح لندن کے لنکنز اِن سے بیرسٹر بنے، بمبئی ہائی کورٹ کے نامور وکیل ہوئے، پھر مسلم لیگ کی قیادت سنبھال کر 23 مارچ 1940 کی قراردادِ لاہور سے 14 اگست 1947 کو پاکستان کے قیام تک کا سفر طے کیا؛ ایل کے فیکٹ اسکوپ کی خصوصی دستاویزی فلم اسی سفر کی کہانی ہے۔</p><div class="src">Source: <b>LK FACTSCOPE YouTube</b></div><time>25 دسمبر 2026</time></article>
+<article class="card card--top"><a href="#p-122154090849481340"><span class="card-img"><img data-photo="p-122154090849481340" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""></span><span class="cat-label">دنیا</span><h3>نیوٹران ستارہ: شہر جتنا چھوٹا، مگر وزن سورج سے بھی زیادہ</h3></a><p>جب کوئی بہت بڑا ستارہ اپنی زندگی کے آخر میں پھٹتا ہے تو اس کا مرکز سکڑ کر نیوٹران ستارہ بن جاتا ہے، صرف لگ بھگ بیس کلومیٹر چوڑا، مگر اس کے مادے کا ایک چمچ اربوں ٹن وزنی ہو سکتا ہے۔</p><div class="src">Source: <b>LK FACTSCOPE YouTube</b></div><time>25 دسمبر 2026</time></article>
 <article class="card"><a href="#p-1469508831993013"><span class="card-img"><img data-photo="p-1469508831993013" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""></span><span class="cat-label">نوکریاں</span><h3>آج 25 دسمبر آخری دن: آزاد کشمیر محکمہ تعلیم 92، سپریم کورٹ 4 اور نیوی سیلر رجسٹریشن بند، پاکستان بھر میں 1,382 سرکاری آسامیاں کھلی</h3></a><p>آزاد کشمیر محکمہ تعلیم کی 92 آسامیوں، سپریم کورٹ کی 4 آئی ٹی آسامیوں (شام 4 بجے تک) اور پاکستان نیوی سیلر رجسٹریشن کی آخری تاریخ آج 25 دسمبر ہے؛ پاکستان بھر میں کل 1,382 گنی گئی سرکاری آسامیاں کھلی ہیں، اس کے علاوہ خیبر پختونخوا پولیس کانسٹیبل اور نیوی سیلر بھرتی بھی جاری ہے، شہدادپور میونسپل کمیٹی کی 163 اور ریسکیو 1122 آزاد کشمیر کی 66 نئی آسامیاں بھی شامل ہیں۔</p><div class="src">Source: <b>PPSC / SPSC / BPSC / ECP / NTS / ETEA / Pakistan Navy / Supreme Court of Pakistan</b></div><time>25 دسمبر 2026</time></article>
 <article class="card"><a href="#p-1469487371995159"><span class="card-img"><img data-photo="p-1469487371995159" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""></span><span class="cat-label">نوکریاں</span><h3>آج آخری دن: پاکستان نیوی سیلر اور آزاد کشمیر محکمہ تعلیم کی 92 آسامیاں</h3></a><p>پاکستان نیوی سیلر بیچ اے 2026 کی مفت آن لائن رجسٹریشن اور آزاد کشمیر محکمہ ایلیمنٹری اینڈ سیکنڈری ایجوکیشن کی 92 مستقل آسامیوں کے لیے این ٹی ایس آن لائن درخواست، دونوں کی آخری تاریخ آج 25 دسمبر 2026 ہے؛ نیوی رجسٹریشن صرف joinpaknavy.gov.pk پر مفت ہے، جبکہ آزاد کشمیر کی درخواستیں صرف nts.org.pk سے قبول ہوں گی، ہر آسامی کے لیے الگ فارم اور الگ فیس ہے۔</p><div class="src">Source: <b>Pakistan Navy, NTS</b></div><time>25 دسمبر 2026</time></article>
 <article class="card"><a href="#p-1469484655328764"><span class="card-img"><img data-photo="p-1469484655328764" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""></span><span class="cat-label">پاکستان</span><h3>لاہور میں کرسمس کے دن خطرناک اسٹریٹ ریسنگ کا منصوبہ ناکام، دو اہم رائیڈرز گرفتار، 12 موٹر سائیکلیں قبضے میں</h3></a><p>لاہور پولیس نے 25 دسمبر کو اسٹریٹ ریسنگ اور ون ویلنگ کا منصوبہ ناکام بناتے ہوئے گینگ 89 اور گینگ 79 سے وابستہ دو اہم رائیڈرز گرفتار کر لیے اور ریسنگ کے لیے تبدیل کی گئی 10 سمیت کل 12 موٹر سائیکلیں قبضے میں لے لیں؛ مسلم ٹاؤن تھانے میں مقدمہ درج، دیگر ملزمان کے لیے چھاپے جاری ہیں۔</p><div class="src">Source: <b>The Nation, UrduPoint</b></div><time>25 دسمبر 2026</time></article>
@@ -1609,11 +1692,12 @@ Facebook Page فالو کریں
       + (d.src ? '<span class="article-src-inline">Source: ' + esc(d.src) + '</span>' : '') + '</p>'
       + (hasPhoto ? '<figure class="article-photo"><img id="article-photo-img" style="background:#e8e8e8;min-height:180px;width:100%" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="">'
           + (d.fig ? '<figcaption>' + esc(d.fig) + '</figcaption>' : '') + '</figure>' : '')
+      + '<div class="article-share" aria-label="خبر شیئر کریں">'
+      + '<a class="sh-wa" target="_blank" rel="noopener" href="https://wa.me/?text=' + shareTxt + '%20' + shareUrl + '">WhatsApp</a>'
+      + '<a class="sh-fb" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=' + shareUrl + '">Facebook</a>'
+      + '<a class="sh-x" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text=' + shareTxt + '&url=' + shareUrl + '">X</a>'
+      + '<a class="sh-in" target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url=' + shareUrl + '">LinkedIn</a></div>'
       + '<div class="article-text">' + bodyHtml + '</div>'
-      + '<div class="article-share"><span>خبر شیئر کریں:</span>'
-      + '<a target="_blank" rel="noopener" href="https://wa.me/?text=' + shareTxt + '%20' + shareUrl + '">WhatsApp</a>'
-      + '<a target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=' + shareUrl + '">Facebook</a>'
-      + '<a target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text=' + shareTxt + '&url=' + shareUrl + '">X</a></div>'
       + '<p class="article-actions"><a class="article-fb" href="' + esc(d.href) + '" target="_blank" rel="noopener">Facebook پر اصل پوسٹ دیکھیں</a>'
       + '<a class="article-back2" href="#archive">← تمام خبریں</a></p>'
       + relatedHtml(li);
