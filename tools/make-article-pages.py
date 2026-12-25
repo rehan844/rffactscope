@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Generate static per-article pages a/<id>.html (+ a/img/<id>.jpg) and
-sitemap.xml from index.html + photos-*.js chunks.
+sitemap.xml from articles-data.json (lightweight index, 26 Dec 2026).
+Fallbacks: old index.html archive-row parsing + photos-*.js chunks.
+Article images: existing a/img/<id>.jpg is kept as-is (generator writes it
+locally; parent uploads the single new jpg with each new article).
 
 Why: articles on the homepage are hash fragments (#p-<id>), so Google can
 only index 1 page. These static pages give every article its own crawlable
@@ -105,6 +108,39 @@ def parse_photos():
                 r'"p-(\d+)":\s*"data:image/(\w+);base64,([A-Za-z0-9+/=]+)"', text):
             photos[pid] = (mime, b64)
     return photos
+
+
+def load_articles():
+    """Primary: articles-data.json emitted by build-rf-site.py.
+    Fallback: parse old heavy index.html archive rows."""
+    data_path = os.path.join(ROOT, 'articles-data.json')
+    if os.path.isfile(data_path):
+        raw = json.load(open(data_path, encoding='utf-8'))
+        arts = []
+        for a in raw:
+            body = (a.get('body') or '').strip()
+            head = (a.get('headline') or '').strip()
+            if body.startswith(head):
+                body = body[len(head):].strip()
+            source = (a.get('source') or '').strip()
+            m = re.search(r'\s*Source:\s*([^\n]+)\s*$', body)
+            if m:
+                if not source:
+                    source = m.group(1).strip()
+                body = body[:m.start()].strip()
+            arts.append({
+                'pid': str(a['pid']), 'cat': a.get('cat', ''),
+                'cat_label': a.get('cat_label', ''), 'headline': head,
+                'date': a.get('date', ''), 'iso': parse_date_ur(a.get('date', '')),
+                'paras': [p.strip() for p in re.split(r'\n+', body) if p.strip()],
+                'source': source, 'fig': a.get('figcaption', ''),
+                'fb': a.get('fb', ''),
+                'url': '%s/a/%s.html' % (SITE, a['pid']),
+            })
+        if arts:
+            return arts
+    index_html = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
+    return parse_articles(index_html)
 
 
 CSS = """
@@ -221,7 +257,7 @@ def article_page(a, related, has_img):
 <div class="tag">تاریخ، حقائق اور دنیا بھر کے واقعات — آسان اردو میں</div>
 </header>
 <nav>
-<a href="../">تازہ ترین</a><a href="../#archive">تمام خبریں</a><a href="https://www.facebook.com/Raufkipari" target="_blank" rel="noopener">Facebook</a>
+<a href="../">تازہ ترین</a><a href="../archive.html">تمام خبریں</a><a href="https://www.facebook.com/Raufkipari" target="_blank" rel="noopener">Facebook</a>
 </nav>
 <main class="wrap">
 <span class="cat">{cat_label}</span>
@@ -237,7 +273,7 @@ def article_page(a, related, has_img):
 <div class="body">
 {body}
 </div>
-<p class="actions">{fb_btn}<a href="../#archive">← تمام خبریں</a></p>
+<p class="actions">{fb_btn}<a href="../archive.html">← تمام خبریں</a></p>
 {related}
 </main>
 <footer>
@@ -265,10 +301,9 @@ def write_if_changed(path, data_bytes):
 
 
 def main():
-    index_html = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
-    arts = parse_articles(index_html)
+    arts = load_articles()
     if not arts:
-        sys.exit('no archive rows parsed from index.html — structure changed?')
+        sys.exit('no articles loaded — articles-data.json/index structure changed?')
     photos = parse_photos()
 
     a_dir = os.path.join(ROOT, 'a')
@@ -276,14 +311,15 @@ def main():
     os.makedirs(img_dir, exist_ok=True)
 
     for a in arts:
-        a['has_img'] = a['pid'] in photos
+        a['has_img'] = (os.path.isfile(os.path.join(img_dir, a['pid'] + '.jpg'))
+                        or a['pid'] in photos)
 
     changed = 0
     for i, a in enumerate(arts):
-        if a['has_img']:
+        img_path = os.path.join(img_dir, a['pid'] + '.jpg')
+        if a['pid'] in photos and not os.path.isfile(img_path):
             mime, b64 = photos[a['pid']]
-            raw = base64.b64decode(b64)
-            if write_if_changed(os.path.join(img_dir, a['pid'] + '.jpg'), raw):
+            if write_if_changed(img_path, base64.b64decode(b64)):
                 changed += 1
         same_cat = [r for r in arts[i + 1:] + arts[:i]
                     if r['cat'] == a['cat'] and r['pid'] != a['pid']]
@@ -310,6 +346,9 @@ def main():
              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
              '  <url><loc>%s/</loc><lastmod>%s</lastmod>'
              '<changefreq>daily</changefreq><priority>1.0</priority></url>'
+             % (SITE, latest),
+             '  <url><loc>%s/archive.html</loc><lastmod>%s</lastmod>'
+             '<changefreq>daily</changefreq><priority>0.9</priority></url>'
              % (SITE, latest)]
     for a in arts:
         lines.append('  <url><loc>%s</loc><lastmod>%s</lastmod>'
@@ -322,7 +361,7 @@ def main():
 
     print('articles:', len(arts),
           '| with image:', sum(1 for a in arts if a['has_img']),
-          '| sitemap urls:', len(arts) + 1,
+          '| sitemap urls:', len(arts) + 2,
           '| files changed:', changed)
 
 
