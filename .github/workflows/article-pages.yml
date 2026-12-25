@@ -1,14 +1,17 @@
 name: Article pages
 
-# Generates a/<id>.html static pages + a/img/<id>.jpg + sitemap.xml from
-# index.html and photos-*.js, then commits them back so GitHub Pages serves
-# one crawlable URL per article (hash #p-<id> links alone index as 1 page).
+# Generates a/<id>.html static pages + sitemap.xml from articles-data.json
+# (lightweight index 26 Dec 2026; a/img/<id>.jpg uploaded with new article,
+# photos-*.js only legacy fallback), then commits them back for Pages.
 
 on:
   push:
     branches: [master]
     paths:
+      - 'articles-data.json'
       - 'index.html'
+      - 'archive.html'
+      - 'a/img/**'
       - 'photos-*.js'
       - 'tools/**'
       - '.github/workflows/article-pages.yml'
